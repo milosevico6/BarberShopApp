@@ -74,7 +74,7 @@ public static class DbSeeder
         // --- Salon ---------------------------------------------------------
         var salon = new Salon
         {
-            Name = "Berbernica Klasik",
+            Name = "Barbershop Simba",
             Address = "Bulevar oslobođenja 12, Novi Sad",
             Phone = "+381 21 123 4567",
             Email = "kontakt@barberbook.local",

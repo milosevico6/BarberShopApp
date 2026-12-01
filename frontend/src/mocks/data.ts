@@ -8,7 +8,7 @@ import type { Service } from '@/features/services/api'
 
 export const salonFixture: Salon = {
   id: '00000000-0000-0000-0000-000000000001',
-  name: 'Berbernica Klasik',
+  name: 'Barbershop Simba',
   address: 'Bulevar oslobođenja 12, Novi Sad',
   phone: '+381 21 123 4567',
   email: 'kontakt@barberbook.local',

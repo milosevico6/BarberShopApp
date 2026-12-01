@@ -362,7 +362,7 @@ Napomene:
 - Enumi (`Role`, `Status`, `CancelledBy`, `DayOfWeek`) se u bazi čuvaju kao **stringovi** (čitljivo u SSMS-u).
 - Sva `DateTime` polja se pri čitanju označavaju kao UTC (value converter) → JSON uvek ima `Z`.
 - Brisanje: termini imaju `Restrict` ka korisniku/frizeru/usluzi (istorija se ne briše); ostalo kaskadno.
-- Seed (samo Development, kad je baza ažurna i prazna): salon „Berbernica Klasik“ (demo), 3 frizera, 5 usluga, admin `admin@barberbook.local`, klijent `klijent@barberbook.local`. Lozinke u `appsettings.Development.json` → `Seed`.
+- Seed (samo Development, kad je baza ažurna i prazna): salon „Barbershop Simba“ (demo), 3 frizera, 5 usluga, admin `admin@barberbook.local`, klijent `klijent@barberbook.local`. Lozinke u `appsettings.Development.json` → `Seed`.
 
 ---
 
@@ -433,7 +433,7 @@ UI zahtevi: mobile-first (većina klijenata zakazuje sa telefona), svetla i tamn
 
 ## 12. Otvorena pitanja
 
-- [ ] Naziv salona i stvarni podaci (ili izmišljeni za demo)? — trenutno demo „Berbernica Klasik“, Novi Sad
+- [ ] Naziv salona i stvarni podaci (ili izmišljeni za demo)? — trenutno demo „Barbershop Simba“, Novi Sad
 - [x] Kontroleri ili Minimal API na backendu? → **kontroleri**
 - [x] Identity ili sopstvena tabela korisnika? → **sopstvena tabela**
 - [x] Vite proxy ili CORS u razvoju? → **Vite proxy**
@@ -465,3 +465,6 @@ UI zahtevi: mobile-first (većina klijenata zakazuje sa telefona), svetla i tamn
 | 2026-11-15 | Dodato u ugovor: `PUT /api/auth/me`, `GET /api/barbers/me`, `/api/clients`, `byDay`/`upcoming` u statistici; `JoinDay/LeaveDay` primaju samo datum |
 | 2026-11-15 | Frontend: novi paketi `@microsoft/signalr`, `recharts` (oba MIT, besplatni) → posle povlačenja pokrenuti `npm install` |
 | 2026-11-15 | Backend kod iz faza 3–9 nije kompajliran u Claude okruženju (nema .NET SDK/NuGet) — prvo `dotnet build` i `dotnet test` lokalno |
+| 2026-12-01 | Faze 3–9 lokalno kompajlirane i ručno testirane (korisnik) ✅ |
+| 2026-12-01 | CI/CD: GitHub Actions (`.github/workflows/ci.yml`, privatni repo `milosevico6/BarberShopApp`). CI na `ubuntu-latest`: backend restore/build/test, frontend `npm ci`/lint/test/build. Deploy (samo push na `main`, posle uspešnog CI-ja) na self-hosted Windows runner (korisnikov računar, `C:\actions-runner`, pokreće se ručno `run.cmd`, ne kao servis zbog LocalDB-a) → `C:\BarberBook-deploy`: frontend `http://localhost:4173` (vite preview), backend `https://localhost:7101`, baza `BarberBook_Deploy`. Skripte `deploy/start-api.cmd`, `deploy/start-web.cmd` |
+| 2026-12-01 | Demo salon preimenovan u „Barbershop Simba“: seed + migracija `RenameDemoSalon` (samo podaci, šema nepromenjena) |
