@@ -82,11 +82,16 @@ jobs:
         working-directory: backend
         run: dotnet tool restore
 
+      - name: Backend - build (Release, za migracije)
+        working-directory: backend
+        run: dotnet build src/BarberBook.Api/BarberBook.Api.csproj -c Release
+
       - name: Baza - migracije (BarberBook_Deploy)
         working-directory: backend
         env:
           ASPNETCORE_ENVIRONMENT: Development
-        run: dotnet ef database update --project src/BarberBook.Api --connection "$env:DB_CONN"
+        # --no-build: koristi build iz prethodnog koraka (tamo se vide greške kompajliranja)
+        run: dotnet ef database update --project src/BarberBook.Api --configuration Release --no-build --connection "$env:DB_CONN"
 
       - name: Frontend - kopiranje
         run: |
