@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+/* Tamna tema preko klase .dark na <html> (vidi lib/theme.ts i index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Paleta salona — pločice, hrom i plava Barbicid tečnost za češljeve.
+ *   tile      pločica: pozadina
+ *   ink       grafit: tekst
+ *   ink-muted sporedni tekst
+ *   chrome    hrom: linije i ivice
+ *   surface   malo izdignute površine (polja, meni)
+ *   accent    barbicid: primarna akcija, izabrano, danas
+ *   foam      pena: nežna pozadina izabranog
+ *   bar       trake radnog vremena (ostali dani)
+ *   leather   koža: greške i brisanje
+ */
+:root {
+  --tile: #f4f6f6;
+  --surface: #ffffff;
+  --ink: #1b232b;
+  --ink-muted: #55636e;
+  --chrome: #c5cdd3;
+  --chrome-soft: #e1e6e9;
+  --accent: #08799c;
+  --accent-ink: #ffffff;
+  --accent-strong: #06607c;
+  --foam: #dceff4;
+  --bar: #b4bec5;
+  --leather: #8c2f2b;
+  --leather-soft: #f6e4e2;
+}
+
+.dark {
+  --tile: #10161b;
+  --surface: #182128;
+  --ink: #e6ecef;
+  --ink-muted: #9aa8b2;
+  --chrome: #2f3c46;
+  --chrome-soft: #222c34;
+  --accent: #4cb8da;
+  --accent-ink: #0c1a20;
+  --accent-strong: #7ccbe4;
+  --foam: #15323d;
+  --bar: #3a4852;
+  --leather: #e58a82;
+  --leather-soft: #3a1f1d;
+}
+
+@theme inline {
+  --color-tile: var(--tile);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-chrome: var(--chrome);
+  --color-chrome-soft: var(--chrome-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-foam: var(--foam);
+  --color-bar: var(--bar);
+  --color-leather: var(--leather);
+  --color-leather-soft: var(--leather-soft);
+
+  /* Natpis sa izloga za naslove; Public Sans za sve ostalo. */
+  --font-sign: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  /* Tipografska skala (1.25), plus veliki natpis za ime salona. */
+  --text-sign: clamp(3.25rem, 11vw + 1rem, 7.5rem);
+  --text-sign--line-height: 0.88;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-tile font-sans text-ink antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-sign tracking-[0.01em] text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-foam text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
