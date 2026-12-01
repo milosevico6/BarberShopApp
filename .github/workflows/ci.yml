@@ -90,8 +90,24 @@ jobs:
         working-directory: backend
         env:
           ASPNETCORE_ENVIRONMENT: Development
-        # --no-build: koristi build iz prethodnog koraka (tamo se vide greške kompajliranja)
-        run: dotnet ef database update --project src/BarberBook.Api --configuration Release --no-build --connection "$env:DB_CONN"
+        # --no-build: koristi build iz prethodnog koraka (tamo se vide greške kompajliranja).
+        # LocalDB se ponekad tek budi ili gasi → pokrećemo ga i pokušavamo do 3 puta.
+        run: |
+          $ErrorActionPreference = 'Continue'
+          if (Get-Command SqlLocalDB.exe -ErrorAction SilentlyContinue) {
+            SqlLocalDB.exe start MSSQLLocalDB
+          } else {
+            Write-Warning "SqlLocalDB.exe nije u PATH-u, preskačem pokretanje instance."
+          }
+          for ($i = 1; $i -le 3; $i++) {
+            dotnet ef database update --project src/BarberBook.Api --configuration Release --no-build --connection "$env:DB_CONN"
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($i -lt 3) {
+              Write-Warning "Migracije nisu uspele (pokušaj $i/3), ponavljam za 10 s..."
+              Start-Sleep -Seconds 10
+            }
+          }
+          exit 1
 
       - name: Frontend - kopiranje
         run: |
